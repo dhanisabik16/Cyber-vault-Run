@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cyber Vault — Network Intrusion</title>
+  <link rel="stylesheet" href="index1.css" />
+</head>
+<body>
+  <audio id="bgMusic" src="backsound.mp3" loop preload="auto"></audio>
+  <div id="transitionOverlay"></div> <!-- transisi intro dan outro -->
+
+  <div id="menuScreen" class="menu-screen">
+    <img src="logo.png" class="logo-cyber" alt="Cyber Vault Logo">
+    <p>Hancurkan sistem, hindari trace, dan kuasai jaringan.</p>
+    <div class="menu-buttons">
+      <button id="startGame" class="btn primary">Start Game</button>
+      <button id="tutorialBtn" class="btn">Tutorial</button>
+      <button id="soundToggle" class="btn">🔊</button>
+    </div>
+  </div>
+
+  <div id="gameContainer" class="hidden">
+    <header class="topbar">
+      <div class="info-left">
+        <span id="mapLabel">Level 1/5</span>
+        <span>Trace: <span id="traceVal">0</span>/<span id="traceMax">100</span></span>
+        <span>Energy ⚡ <span id="energyVal">0</span></span>
+        <span>Credits ₡ <span id="creditsVal">0</span></span>
+      </div>
+      <div class="info-right">
+        <button id="openShopBtn" class="btn">🛒 Black Market</button>
+        <button id="btnDraw" class="btn">Draw</button>
+        <button id="btnEnd" class="btn primary">End Turn</button>
+      </div>
+    </header>
+
+    <main class="main-grid">
+      <section class="nodes">
+        <h2>Network Nodes</h2>
+        <div id="nodeGrid" class="node-grid"></div>
+      </section>
+
+      <aside class="sidebar">
+        <h2>Hand</h2>
+        <div id="hand" class="hand"></div>
+        <div id="hand-info" class="muted"></div>
+
+        <h2>Deck</h2>
+        <div class="deck-info">
+          Deck: <span id="deckCount">0</span> | Discard: <span id="discardCount">0</span>
+        </div>
+
+        <h2>Log</h2>
+        <div id="log" class="log"></div>
+      </aside>
+    </main>
+
+    <footer class="footer">
+      <div class="map-progress">
+        <div id="mapBar" class="map-bar"></div>
+      </div>
+      <button id="restartBtn" class="btn danger">Restart</button>
+    </footer>
+  </div>
+
+  <!-- Reward Modal -->
+  <div id="rewardModal" class="modal hidden">
+    <div class="modal-content">
+      <h3>Reward Pilihan</h3>
+      <div id="rewardGrid" class="reward-grid"></div>
+      <button id="skipReward" class="btn muted">Skip Reward</button>
+    </div>
+  </div>
+
+  <!-- Event Popup -->
+  <div id="eventPopup" class="modal hidden">
+    <div class="modal-content">
+      <h3 id="eventTitle">Event</h3>
+      <div id="eventChoices" class="event-choices"></div>
+    </div>
+  </div>
+
+  <!-- Shop Popup -->
+  <div id="shopPopup" class="modal hidden">
+    <div class="modal-content">
+      <h3>🛒 Black Market</h3>
+      <div id="shopChoices" class="reward-grid"></div>
+      <button id="closeShop" class="btn danger">Tutup</button>
+    </div>
+  </div>
+
+  <!-- Tutorial Popup -->
+  <div id="tutorialPopup" class="modal hidden">
+    <div class="modal-content">
+      <h3>Tutorial</h3>
+      <ol>
+        <li>Mainkan kartu dengan drag atau klik ke target node.</li>
+        <li>Gunakan energi ⚡ dengan bijak setiap turn.</li>
+        <li>Trace naik kalau kamu terlalu agresif.</li>
+        <li>Hancurkan semua node untuk membuka CORE.</li>
+        <li>Kumpulkan uang untuk beli upgrade di Black Market.</li>
+      </ol>
+      <button id="tutorialClose" class="btn">Tutup</button>
+    </div>
+  </div>
+
+  <!-- INTRO CUTSCENE -->
+  <div id="introModal" class="modal hidden">
+    <div class="modal-content" style="max-height: 80vh; overflow-y:auto;">
+      <pre id="introText"><span id="typeTarget"></span></pre>
+      <button id="introContinue" class="btn primary">Mulai Misi</button>
+    </div>
+  </div>
+
+  <!-- ENDING CUTSCENE -->
+  <div id="endingModal" class="modal hidden">
+  <div class="modal-content" style="max-height:80vh; overflow-y:auto;">
+    <pre id="endingText" style="white-space: pre-wrap; font-family: inherit; font-size:0.95em;"></pre>
+    <button id="endingClose" class="btn primary hidden">Kembali ke Menu</button>
+  </div>
+</div>
+
+  <!-- Helpful hidden elements used by script (to avoid missing-element errors) -->
+  <div id="coreBox" class="hidden"><span id="core-hp">Core HP: 100</span></div>
+  <canvas id="particles" class="hidden"></canvas>
+
+  <script src="script_hybrid1.js"></script>
+</body>
+</html>
+    
